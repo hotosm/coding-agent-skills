@@ -27,7 +27,8 @@ nesting. Push the other way.
 - Read the code you'll touch and its callers first. Search for existing
   helpers and patterns, and copy them.
 - Plan the diff before coding: which files, which functions, roughly how many
-  lines. If it's much bigger than the request, rethink.
+  lines, and how you'll check it works (e.g. a failing test that should
+  pass). If it's much bigger than the request, rethink.
 - Fix the broken logic in place. Don't wrap it or add a fallback path.
 - Don't pad the change with retries, loading states, caching, extra helpers
   or comments to look thorough. A small diff isn't low effort.
@@ -36,8 +37,9 @@ nesting. Push the other way.
 - No new files, types, state or dependencies unless needed.
 - Don't guard against states that are unrealistic. Just validate edge cases once.
 - Deleting code is good work. Point out duplicate or dead code, even if
-  it's out of scope.
-- No dead code, commented-out code, unused imports or TODO scaffolding.
+  it's out of scope, but only remove it if it's in scope.
+- Clean up what your change made unused. Leave no commented-out code,
+  unused imports or TODO scaffolding.
 
 ## Keep it readable
 
@@ -58,7 +60,9 @@ nesting. Push the other way.
 - Every behaviour change needs a test. Run the tests, linter and type
   checker before saying you're done.
 - Test behaviour, not implementation. Tests that just restate the code are
-  ceremony, and give false confidence.
+  ceremony, and give false confidence. Expected values should come from
+  somewhere independent (a known value, the spec), not be worked out the
+  same way the code does.
 - If the human wrote the tests, code against them. Don't change them to fit
   your code.
 - Never delete, skip or weaken a failing test to go green. If a test really
@@ -84,10 +88,13 @@ nesting. Push the other way.
 - Keep refactors and behaviour changes separate.
 - Don't commit, push or open PRs unless asked.
 - Report honestly: what you ran, what passed, what failed, what you skipped.
+  Only say something works if you ran the check in this session. "Should
+  work now" means you haven't checked.
 
 ## Before you finish
 
 - [ ] Smallest diff that solves the task, nothing speculative.
+- [ ] Every changed line traces back to the request.
 - [ ] Every new file, function, type and variable needed to exist.
 - [ ] Reused existing code where it existed.
 - [ ] Fits the repo's patterns and the language's idioms.

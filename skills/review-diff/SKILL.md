@@ -8,6 +8,8 @@ description: Use when reviewing a diff, PR, or your own changes before finishing
 Review against the coding-guidelines and comments-docs skills. Look for the
 usual LLM habits:
 
+- Does it do what was asked? Look for missing or wrong requirements, and
+  behaviour nobody asked for.
 - Too much code: speculative options, one-use abstractions, wrapper layers,
   checks for impossible states, helpers that duplicate existing ones.
 - New code where existing code could have been reused.

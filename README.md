@@ -45,3 +45,6 @@ Goose uses `~/.config/goose/skills`. For a single project, link into
 - [Clean code for humans and LLMs](https://dev.to/crazy_kimura/clean-code-for-humans-and-llms-without-killing-the-joy-of-coding-33h4)
 - [BTTF readability model](https://arxiv.org/html/2610.04641v1)
 - [FPEval (EMNLP 2026)](https://aclanthology.org/2026.findings-emnlp.710.pdf)
+- [Karpathy-inspired guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
+- [Superpowers](https://github.com/obra/superpowers)
+- [Matt Pocock's skills](https://github.com/mattpocock/skills)
