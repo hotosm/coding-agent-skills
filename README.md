@@ -8,14 +8,25 @@ OpenCode, Pi, Codex, Gemini CLI, Goose, Claude Code and others.
 
 - `coding-guidelines`: the main rules, the others build on it
 - `comments-docs`: comments, docstrings and docs
+- `plan`: talk through the options before any code, the dev decides
 - `feature`: building something new
 - `bugfix`: fixing bugs and failing tests
 - `refactor`: cleanups and migrations that shouldn't change behaviour
+- `explain`: walk the dev through what was built and why
 - `review-diff`: checking a diff for the usual LLM habits
 
+For anything bigger than a small fix, ideally they should be chained:
+
+1. **Plan** with the agent. Make suggestions and steer the architectural decisions (ideas can be assisted by the LLM).
+2. **Implement**. The agent writes code based on your spec, then
+you modify and iterate.
+3. **Explain**. The agent walks you through it, so you understand the codebase into the future (maintainability).
+4. **Review**. Ideally with a different model or a fresh session, to assist, but this involves a line-by-line final check of the code.
+
 The agent helps, the developer decides. A project's own AGENTS.md or
-contributing guide wins where they disagree. See the
-[Responsible AI Guide](https://responsibleai.guide) for how we use AI tools.
+contributing guide takes precedence. The
+[Responsible AI Guide](https://responsibleai.guide) has some
+more details.
 
 ## Install
 
