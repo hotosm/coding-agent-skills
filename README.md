@@ -1,4 +1,4 @@
-# Agent Skills
+# Coding Agent Skills
 
 A few small skills to help AI coding agents write code we'd actually want to
 merge: smaller diffs, less over-engineering, and comments that are readable.
@@ -33,15 +33,15 @@ more details.
 Symlink the skills into your tool's skills folder:
 
 ```bash
-git clone https://github.com/hotosm/agent-skills
+git clone https://github.com/hotosm/coding-agent-skills
 
 # OpenCode, Pi, Codex
 mkdir -p ~/.agents/skills
-ln -s "$PWD"/agent-skills/skills/* ~/.agents/skills/
+ln -s "$PWD"/coding-agent-skills/skills/* ~/.agents/skills/
 
 # Claude Code
 mkdir -p ~/.claude/skills
-ln -s "$PWD"/agent-skills/skills/* ~/.claude/skills/
+ln -s "$PWD"/coding-agent-skills/skills/* ~/.claude/skills/
 ```
 
 Goose uses `~/.config/goose/skills`. For a single project, link into
