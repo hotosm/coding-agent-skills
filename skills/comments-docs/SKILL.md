@@ -12,8 +12,8 @@ description: Use when writing or reviewing code comments, docstrings, READMEs or
   coming back in a few months: why a decision was taken, a gotcha, a
   constraint, a trade-off.
 - Don't explain what the code already says.
-- One line is usually enough, two at most. But reduce down so much it stops
-  making sense.
+- One line is usually enough, two at most. But don't cut it down so far it
+  stops making sense.
 - Plain, simple English. Short words, short sentences. A reviewer should get
   it at a glance.
 - Slightly messy and human beats polished and AI-sounding. No filler, no

@@ -12,7 +12,8 @@ coding-guidelines skill too. No code until the plan is agreed.
 ## 1. Research first, facts only
 
 - Read the code you'd touch, its callers, its tests and the closest existing
-  feature. Note the patterns, constraints and decisions already in the code.
+  feature, plus any architecture docs and decision records. Note the
+  patterns, constraints and decisions already in the code.
 - Don't propose anything yet. Report what's there in a few bullets, including
   anything that surprised you.
 

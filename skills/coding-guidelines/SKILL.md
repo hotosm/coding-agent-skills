@@ -15,8 +15,9 @@ follow those where they disagree with this.
 - Architecture, trade-offs, and what to build (or not) are their calls. When
   you hit one, lay out the options in a few lines and ask. Don't quietly pick.
 - If the task is ambiguous, ask. Don't build every interpretation.
-- Respect decisions already in the code. If a design looks odd, ask why
-  before you change it.
+- Respect decisions already in the code and its docs or decision records. If
+  a design looks odd, ask why before you change it. If you think it needs to
+  change, say so and stop. Don't implement around it.
 
 ## Write less code
 
@@ -34,7 +35,9 @@ nesting. Push the other way.
   or comments to look thorough. A small diff isn't low effort.
 - No abstraction until it removes duplication in at least two real places.
 - No options, flags or config nobody asked for.
-- No new files, types, state or dependencies unless needed.
+- No new files, types, state or dependencies unless needed. A new dependency
+  goes in the lockfile too.
+- Don't edit generated files or build output. Change the source.
 - Don't guard against states that are unrealistic. Just validate edge cases once.
 - Deleting code is good work. Point out duplicate or dead code, even if
   it's out of scope, but only remove it if it's in scope.
@@ -67,6 +70,7 @@ nesting. Push the other way.
   your code.
 - Never delete, skip or weaken a failing test to go green. If a test really
   is wrong, say so and explain why.
+- No sleeps in tests. Wait on or assert the actual state.
 - Fix the lint and type warnings you add. Don't suppress them.
 - If an attempt fails, try something structurally different, not the same
   thing again.
@@ -75,7 +79,9 @@ nesting. Push the other way.
 
 - Match caution to the stakes. Libraries lots of other software depends on,
   low-level or security code: keep changes tiny, and flag anything risky.
-  A web app UI can interate and change more quickly.
+  A web app UI can iterate and change more quickly.
+- Auth and permissions, migrations, storage access, CI, release and
+  deployment config need close human review. Flag changes there.
 - Don't run commands that change shared infra, prod data or deployments.
   Suggest them and let the human run them.
 - Never put secrets, user data or partner data into external tools or
@@ -86,7 +92,9 @@ nesting. Push the other way.
 
 - Stay on task. No drive-by reformatting or renames. Mention them instead.
 - Keep refactors and behaviour changes separate.
-- Don't commit, push or open PRs unless asked.
+- Don't commit, push or open PRs unless asked. If you do open one, declare
+  the AI assistance level honestly, make it a draft if no human has read it,
+  and leave `good first issue` issues to humans.
 - Report honestly: what you ran, what passed, what failed, what you skipped.
   Only say something works if you ran the check in this session. "Should
   work now" means you haven't checked.
