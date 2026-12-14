@@ -59,3 +59,5 @@ Goose uses `~/.config/goose/skills`. For a single project, link into
 - [Karpathy-inspired guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
 - [Superpowers](https://github.com/obra/superpowers)
 - [Matt Pocock's skills](https://github.com/mattpocock/skills)
+- [Research-Plan-Implement to CRISPY](https://www.zenml.io/llmops-database/evolving-ai-coding-agent-workflows-from-research-plan-implement-to-crispy.md)
+- [MADR](https://adr.github.io/madr/)
