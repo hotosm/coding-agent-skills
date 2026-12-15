@@ -30,6 +30,8 @@ coding-guidelines skill too. No code until the plan is agreed.
 Only for choices that matter: data model, where logic lives, new
 dependencies, public interfaces, anything hard to undo.
 
+- Ask how they'd approach it before you show your options. People think less
+  for themselves once they've seen an answer. If they'd rather skip, skip.
 - 2-3 options each. Always include the smallest one, often "extend what's
   there" or "don't build it".
 - For each: one or two lines on the trade-off (complexity, risk, effort, fit
@@ -78,14 +80,6 @@ you re-reading your own plan.
 - Bring the findings back to the human with your view on each. They decide
   what changes. Don't apply them yourself.
 
-Example prompt:
-
-```text
-Review this plan against the code. List only concrete problems: requirements
-it misses, simpler ways to do it, places it conflicts with existing code or
-patterns, and risks. For each, say where and why. If it's sound, say so.
-```
-
 ## 6. Sign-off
 
 - The human approves the plan before you write code. Save it where they want
@@ -108,30 +102,3 @@ person would otherwise trip over, also get a short decision record, so the
   they said, mark it `proposed`, and let them edit it and accept it.
 - If a later decision replaces it, mark the old one
   `superseded by NNNN`. Don't delete it.
-
-```markdown
----
-status: proposed
-date: YYYY-MM-DD
----
-
-# <Short title: the problem and the choice>
-
-## Context and Problem Statement
-
-<Two or three sentences: what needs deciding and why now.>
-
-## Considered Options
-
-- <option>
-- <option>
-
-## Decision Outcome
-
-Chosen option: "<option>", because <the human's reason>.
-
-### Consequences
-
-- Good, because <...>
-- Bad, because <...>
-```

@@ -24,8 +24,8 @@ description: Use when writing or reviewing code comments, docstrings, READMEs or
 
 You can explain *what* code does. *Why* it was built that way is the
 engineer's call, and it's what stops the next change trampling over the
-design. Don't make up a rationale. If a why-comment would help and you don't
-know the reason, ask.
+design. Don't make up a rationale. If a why-comment would help, say where and
+let them write it. Putting the reason into words is how they check it holds up.
 
 ## Docstrings
 
@@ -38,8 +38,8 @@ know the reason, ask.
 
 - Technical docs explaining how things work: fine to draft. Keep them plain
   and skimmable, bullets over paragraphs.
-- Decision records, PR descriptions and messages to people should be in the
-  human's voice. Act as an editor (typos, gaps, inconsistencies) rather than
+- Decision records, PR descriptions, review comments and replies should be in
+  the human's voice. Act as an editor (typos, gaps, inconsistencies) rather than
   the author, unless asked.
 
 ## Before you finish

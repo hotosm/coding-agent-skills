@@ -61,3 +61,6 @@ Goose uses `~/.config/goose/skills`. For a single project, link into
 - [Matt Pocock's skills](https://github.com/mattpocock/skills)
 - [Research-Plan-Implement to CRISPY](https://www.zenml.io/llmops-database/evolving-ai-coding-agent-workflows-from-research-plan-implement-to-crispy.md)
 - [MADR](https://adr.github.io/madr/)
+- Oxide on [using LLMs](https://rfd.shared.oxide.computer/rfd/0576) and [review](https://rfd.shared.oxide.computer/rfd/0801)
+- [Write it normal](https://github.com/hawkw/prompts/tree/main/skills/write-it-normal)
+- [MergeReady-Bench](https://arxiv.org/abs/2612.02506)

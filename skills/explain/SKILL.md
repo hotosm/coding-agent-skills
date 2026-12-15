@@ -7,9 +7,8 @@ description: Use after implementing a change, before review or merge, or when th
 
 The goal is that the human can explain, debug and change this code without
 you, now and in six months. Green tests and tidy code aren't the same as
-understanding it. Reading an explanation builds a little understanding.
-Doing some of the thinking builds a lot more. So explain, get them to
-engage, and leave the reasons somewhere that outlasts this chat.
+understanding it, and neither is reading a summary. Doing some of the thinking
+is what makes it stick.
 
 ## Pick the depth
 
@@ -31,7 +30,6 @@ through it.
 - Plain words. Define any jargon the first time, in a few words.
 - Be concrete. Trace a real input through it: "a task with no features
   hits `validate()` at `tasks.py:42` and returns 400".
-- Follow the order things run in, not the order of the files.
 - Pick the 3-5 things that matter. Skip boilerplate and don't narrate line
   by line. If you cover everything, nothing sticks.
 - No praise, no selling. Say what you're unsure of.
@@ -75,17 +73,9 @@ they're debugging.
 
 ## Leave the why behind
 
-The chat disappears. The understanding that matters has to live with the
-code:
+The chat disappears, so point out which reasons should live with the code: a
+decision record (see the plan skill), a short comment, or the PR description.
+The human writes them, in their own words.
 
-- Significant decisions go in a decision record in `docs/decisions/` (see
-  the plan skill).
-- A non-obvious "why" at a specific line gets a short comment, following
-  the comments-docs skill.
-- What changed and why goes in the PR description. Offer the key points for
-  the human to write up in their own voice.
-- Tests named after behaviour show what the code is meant to do.
-
-Only write down reasons the human gave or that the code forces. If
-explaining turns up a bug, or something you'd now do differently, say so
+If explaining turns up a bug, or something you'd now do differently, say so
 plainly. Don't explain it away.

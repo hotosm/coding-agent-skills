@@ -6,7 +6,8 @@ description: Use before writing, editing or refactoring code. Core rules for sma
 # Coding guidelines
 
 If the repo has its own AGENTS.md, contributing guide or clear conventions,
-follow those where they disagree with this.
+follow those where they disagree with this. If those docs disagree with the
+existing code, they may be stale: follow the code, and flag it.
 
 ## The human decides
 
@@ -30,7 +31,8 @@ nesting. Push the other way.
 - Plan the diff before coding: which files, which functions, roughly how many
   lines, and how you'll check it works (e.g. a failing test that should
   pass). If it's much bigger than the request, rethink.
-- Fix the broken logic in place. Don't wrap it or add a fallback path.
+- Fix broken logic in place, in the layer where it goes wrong. Don't wrap it
+  or add a fallback path.
 - Don't pad the change with retries, loading states, caching, extra helpers
   or comments to look thorough. A small diff isn't low effort.
 - No abstraction until it removes duplication in at least two real places.
@@ -48,7 +50,9 @@ nesting. Push the other way.
 
 - Boring at the edges (APIs, handlers, IO, config), clever only inside
   well-tested core code.
-- Small functions, early returns. More than 2-3 levels of nesting is a code smell.
+- Early returns. More than 2-3 levels of nesting is a code smell.
+- Read top to bottom. Don't split out a helper that only forwards a call or
+  makes the reader jump around.
 - One idea per line. Name intermediate values instead of writing dense
   expressions.
 - Names say what things mean. Name magic numbers.
@@ -56,7 +60,6 @@ nesting. Push the other way.
 - Prefer enums and proper types over bare strings, ints and boolean flags.
 - Make dependencies explicit. No hidden globals.
 - Make failures explicit. Never swallow errors silently.
-- Size limits are rules of thumb. Don't chop up cohesive code to hit them.
 
 ## Tests
 
@@ -92,6 +95,10 @@ nesting. Push the other way.
 
 - Stay on task. No drive-by reformatting or renames. Mention them instead.
 - Keep refactors and behaviour changes separate.
+- Include what this repo expects with a change, e.g. a changelog entry, or
+  tests in the usual place and style.
+- When fixing review comments, make small edits. Don't regenerate the change,
+  or the reviewer has to start again.
 - Don't commit, push or open PRs unless asked. If you do open one, declare
   the AI assistance level honestly, make it a draft if no human has read it,
   and leave `good first issue` issues to humans.
@@ -101,12 +108,9 @@ nesting. Push the other way.
 
 ## Before you finish
 
-- [ ] Smallest diff that solves the task, nothing speculative.
-- [ ] Every changed line traces back to the request.
-- [ ] Every new file, function, type and variable needed to exist.
-- [ ] Reused existing code where it existed.
-- [ ] Fits the repo's patterns and the language's idioms.
-- [ ] Tests pass and actually test behaviour. Lint and types clean.
-- [ ] No dead code, debug prints or unrelated edits.
+- [ ] Every changed line traces back to the request, and needs to exist.
+- [ ] Tests, lint and types pass, and you ran them.
 - [ ] Comments follow the comments-docs skill.
 - [ ] Any decision you made on the human's behalf is called out.
+- [ ] For anything bigger than a small fix, suggest the review-diff skill in a
+      fresh session.
